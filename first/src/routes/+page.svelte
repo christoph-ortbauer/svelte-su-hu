@@ -36,6 +36,10 @@
   let isStudent = $state(false);
   let isAdult = $state(false);
   let hasLicense = $state(false);
+
+  // numberic elements
+  let rangeValue = $state('10');
+  let numericValue = $state(66);
 </script>
 
 <h2>One-Way Bindings</h2>
@@ -139,6 +143,17 @@
   {/each}
 </select>
 Selected country: {selectedCountry}
+
+<hr />
+<h2>Numberic elements</h2>
+<div>
+  <input type="range" bind:value={rangeValue} min="0" max="100" />
+  {rangeValue}: {typeof rangeValue}
+</div>
+<div>
+  <input type="number" bind:value={numericValue} min="0" max="100" />
+  {numericValue}: {typeof numericValue}
+</div>
 
 <style>
   .error {
