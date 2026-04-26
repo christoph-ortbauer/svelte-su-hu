@@ -131,6 +131,15 @@
   <input type="radio" bind:group={selectedCountry} value={id} /> {name}
 {/each}
 
+<hr />
+<h2>Listbox</h2>
+<select multiple bind:value={selectedCountry}>
+  {#each countries as country}
+    <option>{country.name}</option>
+  {/each}
+</select>
+Selected country: {selectedCountry}
+
 <style>
   .error {
     color: red;
