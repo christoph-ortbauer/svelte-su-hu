@@ -20,6 +20,9 @@
     { name: 'Lhotse', country: 'Nepal', height: 8516 },
     { name: 'Makalu', country: 'Nepal', height: 8485 },
   ];
+
+  // text(-area)
+  let text = $state('Hello World');
 </script>
 
 <h2>One-Way Bindings</h2>
@@ -84,6 +87,11 @@
     {/each}
   </tbody>
 </table>
+
+<hr />
+<h2>Text(-area)</h2>
+<input bind:value={text} />
+<textarea bind:value={text}></textarea>
 
 <style>
   .error {
