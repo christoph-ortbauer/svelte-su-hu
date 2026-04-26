@@ -31,6 +31,11 @@
     { id: 'SE', name: 'Sweden' },
   ];
   let selectedCountry = $state();
+
+  // checkbox
+  let isStudent = $state(false);
+  let isAdult = $state(false);
+  let hasLicense = $state(false);
 </script>
 
 <h2>One-Way Bindings</h2>
@@ -108,6 +113,17 @@
     <option value={id}>{name}</option>
   {/each}
 </select>
+
+<hr />
+<h2>Checkbox</h2>
+<input type="checkbox" bind:checked={isStudent} /> Student
+<input type="checkbox" bind:checked={isAdult} /> Adult
+<input type="checkbox" bind:checked={hasLicense} /> License
+{#if isStudent && hasLicense}
+  <p>This person is a student with a license.</p>
+{:else if isAdult}
+  <p>This person is an adult.</p>
+{/if}
 
 <style>
   .error {
