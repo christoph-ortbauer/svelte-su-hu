@@ -10,6 +10,16 @@
   // conditionals
   let showContents = $state(false);
   let age = $state(0);
+
+  // loops
+  const firstnames = ['Christian', 'Beate', 'Andreas', 'Herbert', 'Leonore'];
+  const mountains = [
+    { name: 'Mount Everest', country: 'Nepal', height: 8848 },
+    { name: 'K2', country: 'Pakistan', height: 8611 },
+    { name: 'Kangchenjunga', country: 'Nepal', height: 8586 },
+    { name: 'Lhotse', country: 'Nepal', height: 8516 },
+    { name: 'Makalu', country: 'Nepal', height: 8485 },
+  ];
 </script>
 
 <h2>One-Way Bindings</h2>
@@ -46,6 +56,35 @@
   <span class="success">Correct input</span>
 {/if}
 
+<hr />
+<h2>Loops</h2>
+<ul>
+  {#each firstnames as firstname}
+    <li>{firstname.toLocaleLowerCase()}</li>
+  {/each}
+</ul>
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Country</th>
+      <th>Height</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- {#each mountains as mountain, idx} -->
+    {#each mountains as { name, country, height }, idx}
+      <tr>
+        <td>{idx + 1}</td>
+        <td>{name}</td>
+        <td>{country}</td>
+        <td>{height}</td>
+      </tr>
+    {/each}
+  </tbody>
+</table>
+
 <style>
   .error {
     color: red;
@@ -53,5 +92,17 @@
 
   .success {
     color: green;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
   }
 </style>
