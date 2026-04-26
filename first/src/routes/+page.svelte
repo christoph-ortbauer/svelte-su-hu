@@ -1,19 +1,16 @@
 <script>
-  let numbers = $state([1, 2, 3]);
-  let sum = $derived(numbers.reduce((a, n) => a + n, 0));
-  let avg = $derived(sum / numbers.length);
-
-  function addNumber() {
-    numbers.push(numbers.length + 1);
-  }
-
-  function removeNumber() {
-    if (numbers.length == 1) return;
-    numbers.pop();
-  }
+  // one-way bindings
+  let count = $state(0);
+  let increment = () => count++;
+  let message = 'Hello World';
 </script>
 
-<p>{numbers.join(' + ')} = {sum}</p>
-<p>Durchschnitt = {avg}</p>
-<button onclick={addNumber}>Add a number</button>
-<button onclick={removeNumber}>Remove a number</button>
+<h2>One-Way Bindings</h2>
+<button onclick={increment}>Clicked {count} times</button>
+<div>
+  <br />
+  This is my message: {message}. <br />
+  And this is my message as well: {message}. <br />
+  This is a property binding:
+  <input type="button" value={message.toUpperCase()} />
+</div>
