@@ -125,6 +125,12 @@
   <p>This person is an adult.</p>
 {/if}
 
+<hr />
+<h2>Radio Button</h2>
+{#each countries as { id, name }}
+  <input type="radio" bind:group={selectedCountry} value={id} /> {name}
+{/each}
+
 <style>
   .error {
     color: red;
