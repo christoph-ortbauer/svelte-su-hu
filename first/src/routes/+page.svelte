@@ -23,6 +23,14 @@
 
   // text(-area)
   let text = $state('Hello World');
+
+  // combobox
+  const countries = [
+    { id: 'AT', name: 'Austria' },
+    { id: 'CZ', name: 'Czechia' },
+    { id: 'SE', name: 'Sweden' },
+  ];
+  let selectedCountry = $state();
 </script>
 
 <h2>One-Way Bindings</h2>
@@ -92,6 +100,14 @@
 <h2>Text(-area)</h2>
 <input bind:value={text} />
 <textarea bind:value={text}></textarea>
+
+<hr />
+<h2>Combobox</h2>
+<select bind:value={selectedCountry}>
+  {#each countries as { id, name }}
+    <option value={id}>{name}</option>
+  {/each}
+</select>
 
 <style>
   .error {
